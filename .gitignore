@@ -1,0 +1,19 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# IDE files
+.vscode/
+
+# Test and cache files
+.pytest_cache/
+.coverage

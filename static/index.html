@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume & Job Matcher</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">AI Resume Matcher</div>
+        <span class="status"><span class="status-dot"></span> Ready to analyze</span>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="eyebrow">SMART CAREER TOOL</span>
+            <h1>Find your <span>career match.</span></h1>
+            <p>Upload your resume, compare it with a job description, and discover which skills you already have and which ones to develop.</p>
+        </section>
+
+        <section class="workspace">
+            <div class="panel">
+                <h2>01. Upload your resume</h2>
+                <p class="hint">Choose a text-based PDF, up to 5 MB.</p>
+
+                <label for="resumeFile" class="upload-area">
+                    <span class="upload-icon">↑</span>
+                    <strong id="fileLabel">Choose your PDF resume</strong>
+                    <span>Click here to browse files</span>
+                </label>
+                <input type="file" id="resumeFile" accept=".pdf,application/pdf" hidden>
+
+                <button id="uploadButton" class="button button-secondary" type="button">
+                    Upload & Extract Text
+                </button>
+
+                <p id="uploadStatus" class="message" aria-live="polite"></p>
+
+                <label for="resumeText" class="field-label">Extracted resume text</label>
+                <textarea id="resumeText" rows="8" placeholder="Your extracted resume text will appear here. You can also paste it manually."></textarea>
+            </div>
+
+            <div class="panel">
+                <h2>02. Add the job description</h2>
+                <p class="hint">Paste the job requirements you want to compare against.</p>
+
+                <label for="jobDescription" class="field-label">Job description</label>
+                <textarea id="jobDescription" rows="13" placeholder="Paste the job description here...&#10;&#10;Example: Java, Spring Boot, MySQL, REST API, React"></textarea>
+
+                <button id="matchButton" class="button button-primary" type="button">
+                    Analyze my match →
+                </button>
+
+                <p id="matchStatus" class="message" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="results" class="results" hidden>
+            <div class="results-heading">
+                <div>
+                    <span class="eyebrow">YOUR ANALYSIS</span>
+                    <h2>Resume match report</h2>
+                </div>
+                <span id="recommendation" class="recommendation"></span>
+            </div>
+
+            <div class="score-card">
+                <div id="scoreCircle" class="score-circle">
+                    <span id="matchScore">0%</span>
+                </div>
+                <div class="score-description">
+                    <h3>Skills match score</h3>
+                    <p id="scoreSummary"></p>
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <h3>✓ Matched skills</h3>
+                    <div id="matchedSkills" class="skill-list"></div>
+                </div>
+                <div class="skill-card">
+                    <h3>↗ Skills to develop</h3>
+                    <div id="missingSkills" class="skill-list"></div>
+                </div>
+            </div>
+
+            <div class="skill-card all-skills">
+                <h3>Skills detected in your resume</h3>
+                <div id="resumeSkills" class="skill-list"></div>
+            </div>
+
+            <p class="disclaimer">
+                This score reflects recognized skill overlap only. It is not a prediction of hiring success.
+            </p>
+        </section>
+
+        <footer>AI Resume & Job Matcher · Built with FastAPI and Python</footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
